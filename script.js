@@ -1,13 +1,14 @@
 const code = document.querySelector(".code");
 const btn = document.querySelector(".btn");
 const clrBox = document.querySelector(".color-box");
-const copiedMsg = clrBox.firstElementChild;
+const copiedMsg = document.querySelector(".inner-text");
+const spaceToast = document.querySelector(".space-toast");
 
 function updateUi(){
   if (window.innerWidth > 1048) {
-    clrBox.firstElementChild.innerText = "Click c to copy code";
+    copiedMsg.innerText = "Click c to copy code";
   } else {
-    clrBox.firstElementChild.innerText = "Click to copy code";
+    copiedMsg.innerText = "Click to copy code";
   }
 }
 
@@ -34,7 +35,12 @@ btn.addEventListener("click", () => {
 });
 
 window.addEventListener("keydown", async (e) => {
-  if (e.key === ' ') generateRandomColor();
+  if (e.key === ' '){
+    generateRandomColor();
+    spaceToast.style.opacity = "0";
+    spaceToast.style.pointerEvents = "none";
+    spaceToast.style.userSelect = "none";
+  }
   if (e.key === 'c'){ 
     copyCode(); 
     copySuccessMsg();}
@@ -62,7 +68,7 @@ clrBox.addEventListener('click', async () => {
 function copySuccessMsg() {
   copiedMsg.innerText = "Copied Successfully!";
   setTimeout(() => {
-    if (window.innerWidth > 1048) clrBox.firstElementChild.innerText = "Click c to copy code";
+    if (window.innerWidth > 1048) copiedMsg.innerText = "Click c to copy code";
     else copiedMsg.innerText = "Click to Copy Code";
   }, 1000);
 }
